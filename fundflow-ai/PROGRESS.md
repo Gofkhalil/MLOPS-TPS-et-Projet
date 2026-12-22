@@ -134,3 +134,6 @@ Fichiers principaux de la refonte et des preuves : `web/dashboard/{views,urls,te
 204 appels historiques contrôlés contre les observations AMMC exactes à J+7 et les artefacts du conteneur. 114 désaccords de direction, 59 trios corrects, cinq événements rares détectés sur vingt. SHAP et LIME exécutés, 204 essais LIME, meilleur R² local 0,287. Rapport vérifié dans output/audit_predictions/AUDIT.md. Aucun entraînement ni modification des modèles, des données sources ou du registre.
 
 - 9 décembre 2026 : guide du dépôt vérifié dans Chromium (Edge), 241 répertoires contenant 2 091 fichiers inventoriés, filtre par nom testé.
+
+## Documentation du dépôt MLOps-FundFlow-Labs
+Contrôle local des trois README avec python .github/check_docs.py. Les 61 liens internes correspondent aux chemins suivis par Git. Les métriques proviennent des rapports existants, sans nouvel entraînement.

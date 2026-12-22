@@ -1,5 +1,7 @@
 # Travaux pratiques MLOps
 
+[Accueil du dépôt](../README.md) · [Résultats](reports/metrics.json) · [Matrice de confusion](reports/confusion.png)
+
 Les TP suivent un cas de détection de fraude sur des transactions synthétiques.
 
 | Sujet | Fichiers |

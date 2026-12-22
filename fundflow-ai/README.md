@@ -1,5 +1,7 @@
 # FundFlow AI
 
+[Accueil du dépôt](../README.md) · [Soutenance PDF](output/pdf/FundFlow-AI-Soutenance.pdf) · [Présentation HTML](livrables/)
+
 Plateforme MLOps expérimentale pour explorer et prévoir les flux OPCVM agrégés publiés par l’AMMC. Elle ne formule pas de recommandations d’investissement.
 
 ## État du projet
@@ -8,7 +10,9 @@ Le pipeline de données, les modèles, l’API, le suivi et les interfaces sont 
 
 ## Démarrage local
 
-Docker Desktop doit être lancé. Dans PowerShell, depuis la racine du dépôt :
+Pour consulter les diapositives hors ligne, téléchargez le [fichier HTML](livrables/) et ouvrez-le dans votre navigateur.
+
+Docker Desktop doit être lancé. Dans PowerShell, depuis le dossier `fundflow-ai` :
 
 ```powershell
 .\scripts\07_start_application.ps1
@@ -20,7 +24,6 @@ Dans d’autres fenêtres PowerShell, les commandes suivantes démarrent les int
 
 ```powershell
 .\scripts\05_start_mlflow.ps1       # http://127.0.0.1:5001, données du mlflow.db local
-.\scripts\11_start_presentation.ps1 # http://127.0.0.1:5173
 .\scripts\08_start_mobile.ps1       # Expo Go; même réseau Wi-Fi que le PC
 ```
 
@@ -70,7 +73,7 @@ Health : `http://127.0.0.1:8000/health`; OpenAPI : `http://127.0.0.1:8000/docs`.
 
 ## Interfaces et suivi
 
-- Présentation : `scripts/11_start_presentation.ps1`.
+
 - Application mobile : `scripts/08_start_mobile.ps1`; Expo Go se connecte au Metro sur le réseau local. `mobile/.env` définit `EXPO_PUBLIC_API_URL` vers l’API du PC; remplacer l’adresse si le Wi-Fi change.
 - Dashboard : `scripts/07_start_application.ps1`.
 - MLflow : `scripts/05_start_mlflow.ps1` ouvre le tracking du projet sur le port 5001. Le service MLflow Docker isolé est optionnel et désactivé par défaut.
