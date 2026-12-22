@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 tracked = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0"))
 missing = []
 count = 0
-for name in ("README.md", "fundflow-ai/README.md", "tp-mlops/README.md"):
+for name in ("README.md", 'Projet_MLOPS _Rafik Mohamed Khalil et Ilias Farah et haythame benladoul_5IASDR G4/README.md', "TPS_MLOPS/README.md"):
     doc = Path(name)
     for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8-sig")):
         url = urlsplit(link)

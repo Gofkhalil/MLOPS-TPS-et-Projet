@@ -19,7 +19,7 @@ Les TP suivent un cas de détection de fraude sur des transactions synthétiques
 Depuis le dossier racine du dépôt, sous PowerShell avec Python 3.13 installé.
 
 ~~~powershell
-Set-Location tp-mlops
+Set-Location TPS_MLOPS
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -29,7 +29,7 @@ dvc repro
 
 Le script de génération recrée le CSV d'entrée. DVC sépare les données d'entraînement et de test, entraîne le modèle et écrit les métriques dans `reports/metrics.json`. Les expériences enregistrées dans la base locale MLflow et le cache DVC sont recréés sur la machine qui exécute les TP.
 
-Pour voir les entraînements du TP1, lancez `.\run_tp1.ps1` depuis tp-mlops, puis `mlflow ui` dans un terminal. Les workflows `.ows` s'ouvrent dans Orange. L'AutoML H2O nécessite Java.
+Pour voir les entraînements du TP1, lancez `.\run_tp1.ps1` depuis TPS_MLOPS, puis `mlflow ui` dans un terminal. Les workflows `.ows` s'ouvrent dans Orange. L'AutoML H2O nécessite Java.
 
 ## Lancer les API et les applications
 

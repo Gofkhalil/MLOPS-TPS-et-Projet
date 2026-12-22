@@ -12,7 +12,7 @@ Le pipeline de données, les modèles, l’API, le suivi et les interfaces sont 
 
 Pour consulter les diapositives hors ligne, téléchargez le [fichier HTML](livrables/) et ouvrez-le dans votre navigateur.
 
-Docker Desktop doit être lancé. Dans PowerShell, depuis le dossier `fundflow-ai` :
+Docker Desktop doit être lancé. Dans PowerShell, depuis le dossier `Projet_MLOPS _Rafik Mohamed Khalil et Ilias Farah et haythame benladoul_5IASDR G4` :
 
 ```powershell
 .\scripts\07_start_application.ps1
