@@ -1,0 +1,16 @@
+name: fundflow-ai
+
+  conda_env: conda.yaml
+
+entry_points:
+  collect:
+    parameters:
+      start_year: {type: int, default: 2016}
+      end_year: {type: int, default: 2026}
+    command: "py -3.12 -m fundflow.data.collector --root . --start-year {start_year} --end-year {end_year}"
+  prepare:
+    command: "py -3.12 -m fundflow.data.prepare --root ."
+  train:
+    command: "py -3.12 -m fundflow.ml.run --root ."
+  evaluate:
+    command: "py -3.12 -m fundflow.ml.evaluate_test --root ."

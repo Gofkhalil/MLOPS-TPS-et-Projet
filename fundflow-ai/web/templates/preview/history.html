@@ -1,0 +1,21 @@
+{% extends "preview/base.html" %}
+{% block title %}Historique des tests{% endblock %}
+{% block crumb %}Historique{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="overline"><i></i> Journal personnel</div><h1>Historique des tests</h1><p>Retrouve les résultats, compare deux tests ou rejoue une inférence.</p></div><a class="button ghost" href="{% url 'lab' %}">Nouveau test →</a></div>
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<form method="get" class="panel filters-form"><label>Catégorie <input name="category" value="{{ category }}"></label><label>Depuis le <input name="since" type="date" value="{{ since|date:'Y-m-d' }}"></label><button class="button action">Filtrer</button></form>
+{% if compare %}
+<section class="market-grid compare-grid">{% for run in compare %}<article class="panel"><h2>Test {{ run.pk }} · {{ run.category|default:"Import" }}</h2><dl>
+<div><dt>Mode</dt><dd>{{ run.mode }}</dd></div><div><dt>Requête</dt><dd><code>{{ run.result.request_id|default:"—" }}</code></dd></div><div><dt>Version</dt><dd>{{ run.result.model_version|default:run.result.version|default:"—" }}</dd></div>
+<div><dt>Flux net prédit</dt><dd>{{ run.result.predicted_net_flow_mad|floatformat:0|default:"—" }} MAD</dd></div><div><dt>Score de risque</dt><dd>{{ run.result.exceptional_outflow_score_uncalibrated|floatformat:3|default:"—" }}</dd></div>
+</dl><p class="caution">{{ run.created_at|date:"d/m/Y H:i" }}</p></article>{% endfor %}</section>
+{% endif %}
+<form method="get" id="compare-runs"><button class="button ghost" type="submit">Comparer la sélection</button></form>
+<div class="panel table-wrap"><table class="results-table"><thead><tr><th>Comparer</th><th>Exécuté le</th><th>Catégorie</th><th>Mode</th><th>Actions</th></tr></thead><tbody>
+{% for run in records %}
+<tr><td><input type="checkbox" form="compare-runs" name="compare" value="{{ run.pk }}" aria-label="Comparer le test {{ run.pk }}"></td><td>{{ run.created_at|date:"d/m/Y H:i" }}</td><td>{{ run.category|default:"Import" }}</td><td>{{ run.mode }}</td>
+<td><div class="evidence-links"><a class="tag" href="?compare={{ run.pk }}">Voir</a><a class="tag" href="{% url 'lab_download' run.pk %}">Exporter</a><form method="post" action="{% url 'lab_replay' run.pk %}">{% csrf_token %}<button class="tag">Rejouer</button></form></div></td></tr>
+{% empty %}<tr><td colspan="5">Aucun test enregistré pour cette recherche.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-12-06T13:57:21.547618+00:00",
+  "source": "local train split vs last 365 days of AMMC publications",
+  "method": "PSI on reference decile bins",
+  "threshold": 0.2,
+  "rows": [
+    {
+      "feature": "fund_count",
+      "psi": 8.755359314966004,
+      "status": "review",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "net_assets_mad",
+      "psi": 7.731716220289993,
+      "status": "review",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "market_share_pct",
+      "psi": 4.860886593634996,
+      "status": "review",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "asset_weekly_pct",
+      "psi": 0.08538630154656864,
+      "status": "stable",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "asset_monthly_pct",
+      "psi": 0.09771525474155653,
+      "status": "stable",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "asset_annual_pct",
+      "psi": 0.23619502833156336,
+      "status": "review",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "performance_index",
+      "psi": 8.618252464711007,
+      "status": "review",
+      "reference_n": 1775,
+      "current_n": 260
+    },
+    {
+      "feature": "performance_weekly_pct",
+      "psi": 0.27075643542509625,
+      "status": "review",
+      "reference_n": 1775,
+      "current_n": 260
+    },
+    {
+      "feature": "performance_monthly_pct",
+      "psi": 0.17816300312960986,
+      "status": "stable",
+      "reference_n": 1775,
+      "current_n": 260
+    },
+    {
+      "feature": "performance_annual_pct",
+      "psi": 0.42963134909335154,
+      "status": "review",
+      "reference_n": 1775,
+      "current_n": 260
+    },
+    {
+      "feature": "subscriptions_mad",
+      "psi": 0.2882212549839805,
+      "status": "review",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "redemptions_mad",
+      "psi": 0.48048958870441233,
+      "status": "review",
+      "reference_n": 2130,
+      "current_n": 312
+    },
+    {
+      "feature": "source_year",
+      "psi": 11.930339437179283,
+      "status": "review",
+      "reference_n": 2130,
+      "current_n": 312
+    }
+  ],
+  "categorical_category_counts": {
+    "Actions": 52,
+    "Contractuel": 52,
+    "Diversifiés": 52,
+    "Monétaire": 52,
+    "Obligations court terme": 52,
+    "Obligations moyen et long terme": 52
+  },
+  "note": "Un signal PSI indique une analyse, jamais une promotion automatique; samples et catégories hétérogènes limitent l'interprétation."
+}

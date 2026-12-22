@@ -1,0 +1,157 @@
+{
+  "model": "flaml_budget_15s",
+  "method": "Permutation importance on chronological validation; association, not causation",
+  "validation_n": 540,
+  "features": [
+    {
+      "feature": "net_flow_ratio_pct",
+      "importance_mean": 0.11339880684882883,
+      "importance_std": 0.008069421145183112
+    },
+    {
+      "feature": "performance_annual_pct",
+      "importance_mean": 0.06280946684047369,
+      "importance_std": 0.011269168815932236
+    },
+    {
+      "feature": "asset_annual_pct",
+      "importance_mean": 0.031980602134373724,
+      "importance_std": 0.012079688513638932
+    },
+    {
+      "feature": "net_flow_std_12",
+      "importance_mean": 0.030626233797200263,
+      "importance_std": 0.0097057470229788
+    },
+    {
+      "feature": "net_flow_std_4",
+      "importance_mean": 0.024476699477309703,
+      "importance_std": 0.014029137632173626
+    },
+    {
+      "feature": "subscription_ratio_pct",
+      "importance_mean": 0.0207043283834051,
+      "importance_std": 0.02301157484151489
+    },
+    {
+      "feature": "asset_weekly_pct",
+      "importance_mean": 0.013484864101505156,
+      "importance_std": 0.019513530207495012
+    },
+    {
+      "feature": "outflow_frequency_12",
+      "importance_mean": 0.006504744056231715,
+      "importance_std": 0.005554031091224546
+    },
+    {
+      "feature": "week_of_year",
+      "importance_mean": 0.006270330265053925,
+      "importance_std": 0.023187573010678975
+    },
+    {
+      "feature": "net_flow_ratio_lag_3",
+      "importance_mean": 0.006101391341232265,
+      "importance_std": 0.010781399174150181
+    },
+    {
+      "feature": "asset_monthly_pct",
+      "importance_mean": 0.0013877382261532566,
+      "importance_std": 0.007489831047184817
+    },
+    {
+      "feature": "fund_count",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "net_assets_mad",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "performance_index",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "performance_weekly_pct",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "performance_monthly_pct",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "source_year",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "gross_flow_mad",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "redemption_ratio_pct",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "net_flow_ratio_lag_2",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "net_flow_mean_4",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "net_flow_mean_12",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "history_rows",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "month",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "missing_source_count",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "category",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "assets_per_fund_mad",
+      "importance_mean": -0.0009508087681182609,
+      "importance_std": 0.0073764638250931125
+    },
+    {
+      "feature": "net_flow_ratio_lag_4",
+      "importance_mean": -0.007908587882936491,
+      "importance_std": 0.013631622026212147
+    },
+    {
+      "feature": "net_flow_ratio_lag_1",
+      "importance_mean": -0.012202025879831612,
+      "importance_std": 0.004151560155191558
+    },
+    {
+      "feature": "market_share_pct",
+      "importance_mean": -0.040126796841035706,
+      "importance_std": 0.003115577893733879
+    }
+  ]
+}

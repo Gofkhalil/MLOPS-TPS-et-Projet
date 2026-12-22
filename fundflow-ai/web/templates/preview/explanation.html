@@ -1,0 +1,19 @@
+<details class="trace xai" open>
+  <summary>{{ explanation.method|upper }} · {{ label }}</summary>
+  {% if explanation.available %}
+    {% if explanation.method == 'shap' %}
+      <p class="caution">Référence {{ explanation.baseline|floatformat:4 }} → ratio prédit {{ explanation.prediction|floatformat:4 }} %</p>
+      <div class="chart" data-waterfall data-baseline="{{ explanation.baseline|floatformat:'8u' }}" data-final="{{ explanation.prediction|floatformat:'8u' }}">
+        <svg role="img" aria-label="Waterfall des contributions SHAP au ratio prédit" viewBox="0 0 640 250"></svg>
+      </div>
+    {% else %}
+      <p class="caution">Fidélité locale R² : {{ explanation.fidelity|floatformat:3 }}. Une faible fidélité limite l’interprétation.</p>
+    {% endif %}
+    <div class="drift-bars">
+      {% for term in explanation.contributions|slice:":8" %}
+        <div class="drift-row" data-contribution="{{ term.value|floatformat:'8u' }}"><code>{{ term.name }}</code><div class="track"><i></i></div><b>{{ term.value|floatformat:3 }}</b></div>
+      {% endfor %}
+    </div>
+    <p class="caution">Contributions locales à la régression, sans interprétation causale.</p>
+  {% else %}<p class="caution">{{ explanation.reason }}</p>{% endif %}
+</details>

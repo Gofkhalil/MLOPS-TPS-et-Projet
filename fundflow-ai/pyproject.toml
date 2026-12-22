@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fundflow-ai"
+version = "0.1.0"
+description = "Plateforme expérimentale MLOps de prévision des flux OPCVM AMMC"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "requests>=2.32,<3", "pandas>=2.2,<3", "numpy>=2.0,<3",
+  "openpyxl>=3.1,<4", "xlrd>=2.0.1,<3", "pyarrow>=18,<25", "pyyaml>=6,<7",
+  "scikit-learn>=1.5,<2", "fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1",
+  "pydantic-settings>=2.5,<3", "django>=5.1,<6", "psycopg[binary]>=3.2,<4"
+]
+
+[project.optional-dependencies]
+mlops = ["mlflow>=2.17,<4", "dvc>=3.55,<4", "prefect>=3.1,<4", "flaml[automl]>=2.3,<3"]
+xai = ["shap>=0.46,<1", "lime>=0.2.0.1", "interpret>=0.6,<1", "fairlearn>=0.12,<1"]
+dev = ["pytest>=8,<9", "httpx>=0.27,<1", "ruff>=0.8,<1"]
+
+[tool.setuptools.packages.find]
+include = ["fundflow*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

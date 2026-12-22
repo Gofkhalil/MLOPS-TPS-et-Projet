@@ -1,0 +1,5 @@
+# Docker Compose
+
+`docker compose up --build` démarre FastAPI (8000), Django (8001), PostgreSQL et MLflow (5000). Il faut d'abord copier `.env.example` vers `.env` et remplacer `FUNDFLOW_API_KEY`, `DJANGO_SECRET_KEY` et `POSTGRES_PASSWORD`. Volumes `postgres_data` et `mlflow_data` persistent les données; `docker compose down` ne les supprime pas. Le Dockerfile exécute l'API sous un utilisateur non-root et embarque le modèle FLAML sélectionné avec ses dépendances.
+
+Le build suppose que DVC a matérialisé `data/processed/opcvm_weekly.parquet`, `models/experiments`, `models/automl` et `reports/quality_gate.json`. L'image API et la stack Compose complète ont été démarrées; health API et prédiction authentifiée, accueil/login Django, redirection de dashboard, et interface MLflow ont répondu. Le port hôte MLflow est configurable par `MLFLOW_PORT` (5001 lors du test local, car 5000 était pris). Les volumes persistent après `docker compose down`; ce run n’a supprimé aucun volume. Les bases Docker restent isolées du SQLite de suivi local.

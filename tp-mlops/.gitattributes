@@ -1,0 +1,3 @@
+/src/preparer.py text eol=lf
+/src/entrainer.py text eol=lf
+/src/evaluer.py text eol=lf

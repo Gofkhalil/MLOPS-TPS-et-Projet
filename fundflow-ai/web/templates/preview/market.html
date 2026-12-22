@@ -1,0 +1,32 @@
+{% extends "preview/base.html" %}
+{% block title %}Marché OPCVM{% endblock %}
+{% block crumb %}{% if screen == 'mobile' %}Aperçu mobile{% else %}Marché{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="overline"><i></i> Données officielles AMMC</div><h1>Marché OPCVM</h1><p>Actifs nets, flux publiés et répartition du marché marocain.</p></div>{% if overview %}<time class="date-chip" datetime="{{ overview.date }}">{{ overview.date }}</time>{% endif %}</div>
+{% if overview %}
+<section class="metrics market-metrics" aria-label="Vue d’ensemble">
+  <article class="metric primary"><span class="metric-icon" aria-hidden="true">▤</span><span>Actifs nets agrégés</span><strong>{{ assets|floatformat:2 }} <small>Mds MAD</small></strong></article>
+  <article class="metric"><span class="metric-icon" aria-hidden="true">⇄</span><span>Flux net publié</span><strong class="{% if flow < 0 %}negative{% endif %}">{{ flow|floatformat:2|default:"N/D" }}{% if flow != None %} <small>Mds MAD</small>{% endif %}</strong></article>
+  <article class="metric"><span class="metric-icon sky" aria-hidden="true">▥</span><span>Fonds déclarés</span><strong>{{ overview.fund_count }}</strong></article>
+  <article class="metric category-metric"><span class="metric-icon violet" aria-hidden="true">◫</span><span>Catégories OPCVM</span><strong>{{ overview.categories }}</strong></article>
+</section>
+<div class="market-grid">
+  <section class="panel">
+    <div class="panel-head"><div><h2>Évolution des actifs nets</h2><p>Publications comparables · Mds MAD</p></div>
+      <div class="segments" aria-label="Période du graphique"><button type="button" data-window="12" aria-pressed="false">12 publ.</button><button type="button" data-window="52" aria-pressed="true">Tout</button></div>
+    </div>
+    {{ history|json_script:"market-series" }}
+    <div class="chart" data-chart><svg role="img" aria-label="Historique des actifs nets" viewBox="0 0 640 255"></svg></div>
+    <div class="chart-foot"><span>Actifs nets des catégories publiées</span><output data-chart-detail></output></div>
+  </section>
+  <section class="panel allocation">
+    <div class="panel-head"><div><h2>Allocation du marché</h2><p>Part publiée par catégorie</p></div></div>
+    <div class="donut" data-donut><div><strong>{{ assets|floatformat:2 }}</strong><small>Mds MAD</small></div></div>
+    <div class="legend">
+    {% for item in categories %}<div class="legend-row" data-allocation="{{ item.market_share_pct|floatformat:'5u' }}"><i></i><span>{{ item.category }}</span><b>{{ item.market_share_pct|floatformat:2 }} %</b></div>{% endfor %}
+    </div>
+  </section>
+</div>
+<div class="footer-strip"><span>Source · Publications AMMC sur data.gov.ma</span><a class="button ghost" href="{% url 'lab' %}">Ouvrir le Prediction Lab <span aria-hidden="true">↗</span></a></div>
+{% else %}<p class="panel">L’API de marché est indisponible. Recharge la page quand elle répond de nouveau.</p>{% endif %}
+{% endblock %}

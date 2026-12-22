@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": {
+    "regression_beats_persistence": true,
+    "classification_beats_random_auc": true,
+    "risk_f1_beats_always_positive": true,
+    "all_selected_models_fit_size_latency_limits": true,
+    "no_test_tuning": true
+  },
+  "selected_models": {
+    "regression": "flaml_budget_15s",
+    "classification": "logistic",
+    "risk": "random_forest_risk"
+  },
+  "selected_sources": {
+    "regression": "FLAML",
+    "classification": "manual sklearn",
+    "risk": "manual sklearn"
+  },
+  "thresholds": {
+    "max_latency_ms": 500,
+    "max_model_size_bytes": 10000000
+  },
+  "decision": "candidate admissible for review only; never auto-promote production"
+}

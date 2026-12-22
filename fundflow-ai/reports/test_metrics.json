@@ -1,0 +1,35 @@
+{
+  "evaluation": "independent chronological holdout; no tuning on test",
+  "test_period": "2026 onward; observation and target dates both in test",
+  "source_sha256_manifest": "data/reference/download_manifest.json",
+  "results": {
+    "regression": {
+      "selected_by": "lowest validation MAE among models passing validation quality gate",
+      "model": "flaml_budget_15s",
+      "n": 204,
+      "mae": 2.903712933146503,
+      "rmse": 5.207772351491391,
+      "r2": 0.23765108258455037
+    },
+    "classification": {
+      "selected_by": "highest validation ROC-AUC",
+      "model": "logistic",
+      "n": 204,
+      "threshold": 0.5,
+      "f1": 0.6929824561403509,
+      "precision": 0.5984848484848485,
+      "recall": 0.8229166666666666,
+      "roc_auc": 0.738329475308642
+    },
+    "exceptional_outflow": {
+      "selected_by": "single prespecified train-quantile Random Forest",
+      "model": "random_forest_risk",
+      "n": 204,
+      "threshold": 0.5,
+      "f1": 0.29411764705882354,
+      "precision": 0.35714285714285715,
+      "recall": 0.25,
+      "threshold_quantile_train_only": 0.1
+    }
+  }
+}

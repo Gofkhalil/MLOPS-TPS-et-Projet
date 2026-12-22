@@ -1,0 +1,93 @@
+{% extends "preview/base.html" %}
+{% block title %}Prediction Lab{% endblock %}
+{% block crumb %}Prediction Lab{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="overline"><i></i> Inférence en direct</div><h1>AI Prediction Lab</h1><p>Teste les modèles sur des observations AMMC ou sur un scénario.</p></div><span class="date-chip">Horizon exact J+7</span></div>
+<nav class="mode-tabs" aria-label="Modes du laboratoire">{% for key,label in modes %}<a href="?mode={{ key }}" {% if mode == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<div class="lab-grid{% if result %} has-result{% endif %}">
+  <section class="panel">
+    <div class="panel-head"><div><h2>Paramètres du test</h2><p>{% if mode == 'backtest' %}Test chronologique indépendant{% elif mode == 'batch' %}Contrôle du fichier avant l’inférence{% elif mode == 'historical' %}Données historiques publiées{% else %}Scénario hypothétique ancré dans une publication réelle{% endif %}</p></div></div>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    {{ observations|json_script:"lab-observations" }}
+    <form method="post" class="lab-form"{% if mode == 'batch' %} enctype="multipart/form-data"{% endif %}>
+      {% csrf_token %}
+      {% if mode == 'batch' %}
+        <label>Fichier de test <input type="file" name="file" accept=".csv,.xlsx" required></label>
+        <p class="caution">CSV UTF-8 ou XLSX · 20 observations · 500 Ko maximum.</p>
+        <a class="button ghost" href="{% url 'lab_sample' %}">Télécharger un exemple CSV ↓</a>
+        <button type="submit" class="button action">Valider et prévisualiser →</button>
+      {% else %}
+        <label>Catégorie OPCVM <select data-category name="category" required>{% for value in choices %}<option value="{{ value }}"{% if value == selection.category %} selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+        {% if mode == 'backtest' %}
+          <label>Début de la période <input name="start" type="date" min="2026-01-01" value="{{ selection.start }}" required></label>
+          <label>Fin de la période <input name="end" type="date" min="2026-01-01" value="{{ selection.end }}" required></label>
+          <label>Modèle à évaluer <select name="model"><option value="regression"{% if selection.model == 'regression' %} selected{% endif %}>Régression</option><option value="classification"{% if selection.model == 'classification' %} selected{% endif %}>Direction</option><option value="risk"{% if selection.model == 'risk' %} selected{% endif %}>Risque</option></select></label>
+          <p class="caution">Seules les dates dotées d’une cible réelle à J+7 entrent dans le calcul. Fenêtre de 366 jours maximum.</p>
+          <button type="submit" class="button action">Évaluer sur la période →</button>
+        {% else %}
+          <label>Date d’observation <select name="date" data-observation data-selected="{{ selection.date }}" required><option value="">Choisir une publication</option></select></label>
+          <div class="observation">
+            <h3>Valeurs publiées</h3>
+            <dl><div><dt>Actifs nets</dt><dd data-observed="net_assets_mad">—</dd></div><div><dt>Souscriptions</dt><dd data-observed="subscriptions_mad">—</dd></div><div><dt>Rachats</dt><dd data-observed="redemptions_mad">—</dd></div></dl>
+          </div>
+          {% if mode != 'historical' %}
+            <label>Souscriptions simulées · MAD <input type="number" name="subscriptions_mad" min="0" step="0.01" value="{{ selection.subscriptions_mad }}" data-scenario="subscriptions_mad"></label>
+            <label>Rachats simulés · MAD <input type="number" name="redemptions_mad" min="0" step="0.01" value="{{ selection.redemptions_mad }}" data-scenario="redemptions_mad"></label>
+            <label>Nombre simulé de fonds <input type="number" name="fund_count" min="1" step="1" value="{{ selection.fund_count }}"></label>
+            <p class="caution">Les champs vides conservent les valeurs de publication. Les actifs nets et les autres indicateurs publiés restent ceux de l’observation choisie.</p>
+            <button type="button" class="button ghost" data-fill-example>Charger les montants publiés</button>
+          {% endif %}
+          <label>Pourquoi cette prédiction ? <select name="explain"><option value="">Calcul standard</option><option value="shap"{% if selection.explain == 'shap' %} selected{% endif %}>Contributions SHAP</option><option value="lime"{% if selection.explain == 'lime' %} selected{% endif %}>Explication locale LIME</option></select></label>
+          <button type="submit" class="button action" {% if not choices %}disabled{% endif %}>Lancer la prédiction →</button>
+        {% endif %}
+      {% endif %}
+    </form>
+  </section>
+  <section class="panel results">
+    <div class="panel-head"><div><h2>{% if mode == 'backtest' %}Évaluation chronologique{% elif mode == 'batch' %}Résultats d’import{% else %}Résultat de la prédiction{% endif %}</h2>
+    <p>{% if result.observation_date %}{{ result.category }} · {{ result.observation_date }} → {{ result.target_date }}{% elif result.n %}{{ result.n }} observations avec cible exacte{% else %}Sorties issues du moteur d’inférence{% endif %}</p></div>
+    {% if run %}<a class="tag ok" href="{% url 'lab_download' run.pk %}">Exporter ↓</a>{% endif %}</div>
+    {% if pending %}
+      <table class="results-table"><thead><tr><th>Catégorie</th><th>Date</th><th>Mode</th></tr></thead><tbody>{% for item in pending %}<tr><td>{{ item.category }}</td><td>{{ item.date }}</td><td>{% if item.overrides %}Scénario{% else %}Historique{% endif %}</td></tr>{% endfor %}</tbody></table>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="run"><button class="button action" type="submit">Exécuter les {{ pending|length }} observations →</button></form>
+    {% elif result and mode == 'backtest' %}
+      <p>{{ result.unit }} · seuil 0,5 pour les classifieurs</p>
+      {{ result.rows|json_script:"backtest-series" }}
+      <div class="chart" data-backtest-chart><svg role="img" aria-label="Séries observée et prédite" viewBox="0 0 640 255"></svg></div>
+      <p class="caution"><span class="mint">● Prédit</span> · <span class="lavender">● Observé</span></p>
+      <div class="trace"><dl>{% for name,value in result.metrics.items %}<div><dt>{{ name }}</dt><dd>{% if value == None %}Non calculable{% elif name == 'Matrice de confusion' %}{{ value }}{% else %}{{ value|floatformat:3 }}{% endif %}</dd></div>{% endfor %}</dl></div>
+      <table class="results-table"><thead><tr><th>Date cible</th><th>Observé</th><th>Prédit</th></tr></thead><tbody>{% for item in result.rows %}<tr><td>{{ item.target }}</td><td>{{ item.observed|floatformat:3 }}</td><td>{{ item.predicted|floatformat:3 }}</td></tr>{% endfor %}</tbody></table>
+    {% elif result and mode == 'batch' %}
+      <table class="results-table"><thead><tr><th>Ligne</th><th>Catégorie</th><th>Flux prédit (MAD)</th></tr></thead><tbody>
+      {% for item in result.rows %}<tr><td>{{ item.line }}</td>{% if item.result %}<td>{{ item.result.category }}</td><td>{{ item.result.predicted_net_flow_mad|floatformat:0 }}</td>{% else %}<td colspan="2">{{ item.error }}</td>{% endif %}</tr>{% endfor %}</tbody></table>
+    {% elif result %}
+      {% if result.hypothetical %}<p class="tag attention">Scénario hypothétique</p>{% endif %}
+      <div class="result-grid">
+        <article class="result-card"><span>Flux net estimé</span><strong>{{ result.flow_billions|floatformat:3 }} <small>Mds MAD</small></strong><p>Ratio {{ result.predicted_net_flow_ratio_pct|floatformat:3 }} %</p></article>
+        <article class="result-card"><span>Direction</span><strong>{{ result.direction|capfirst }}</strong><p>Score {{ result.outflow_score_uncalibrated|floatformat:3 }}</p></article>
+        <article class="result-card"><span>Score de risque</span><strong>{{ result.exceptional_outflow_score_uncalibrated|floatformat:3|default:"N/D" }}</strong><p>Score non calibré</p></article>
+      </div>
+      {% if result.baseline %}
+        <div class="trace"><h3>Situation initiale et scénario</h3>
+        <dl><div><dt>Flux initial</dt><dd>{{ result.baseline_billions|floatformat:3 }} Mds MAD</dd></div><div><dt>Écart du scénario</dt><dd>{{ result.delta_billions|floatformat:3 }} Mds MAD</dd></div><div><dt>Direction initiale</dt><dd>{{ result.baseline.direction }}</dd></div><div><dt>Risque initial</dt><dd>{{ result.baseline.exceptional_outflow_score_uncalibrated|floatformat:3 }}</dd></div></dl>
+        <div class="scenario-bars" data-scenario-chart><div data-scenario-value="{{ result.baseline_billions|floatformat:'8u' }}"><span>Initial</span><i></i></div><div data-scenario-value="{{ result.flow_billions|floatformat:'8u' }}"><span>Simulé</span><i></i></div></div>
+        </div>
+      {% endif %}
+      {% if result.derived %}
+      <div class="trace"><h3>Variables recalculées</h3><dl><div><dt>Flux net à la date d’entrée</dt><dd>{{ result.derived.net_flow_mad|floatformat:0 }} MAD</dd></div><div><dt>Ratio à la date d’entrée</dt><dd>{{ result.derived.net_flow_ratio_pct|floatformat:3 }} %</dd></div></dl></div>
+      {% endif %}
+      {% if result.outside_train_range %}<p class="caution">Hors de la plage observée sur le train : {{ result.outside_train_range|join:", " }}.</p>{% endif %}
+      <div class="trace"><h3>Traçabilité</h3><dl>
+        <div><dt>Version des artefacts</dt><dd><code>{{ result.model_version }}</code></dd></div>
+        <div><dt>Temps d’inférence</dt><dd>{{ result.latency_ms|floatformat:1 }} ms</dd></div>
+        <div><dt>Identifiant</dt><dd><code>{{ result.request_id }}</code></dd></div>
+        <div><dt>Lecture hybride</dt><dd>{{ result.decision }}</dd></div>
+        <div><dt>Exécuté le</dt><dd>{{ result.created_at }}</dd></div>
+      </dl></div>
+      {% if result.explanation %}{% include "preview/explanation.html" with explanation=result.explanation label="Résultat" %}{% endif %}
+      {% if result.baseline.explanation %}{% include "preview/explanation.html" with explanation=result.baseline.explanation label="Situation initiale" %}{% endif %}
+      <p class="caution">Les scores expérimentaux ne constituent pas un conseil d’investissement.</p>
+    {% else %}<div class="empty-result"><span aria-hidden="true">◇</span><strong>Prêt pour un test</strong><p>Lance le calcul depuis les paramètres.</p></div>{% endif %}
+  </section>
+</div>
+{% endblock %}

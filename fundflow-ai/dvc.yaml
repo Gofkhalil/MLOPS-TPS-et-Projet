@@ -1,0 +1,75 @@
+stages:
+  collect:
+    cmd: py -3.12 -m fundflow.data.collector --root .
+    deps:
+      - fundflow/data/collector.py
+    params:
+      - data.start_year
+      - data.end_year
+    outs:
+      - data/raw
+      - data/reference/download_manifest.json
+  prepare:
+    cmd: py -3.12 -m fundflow.data.prepare --root .
+    deps:
+      - fundflow/data/parser.py
+      - fundflow/data/prepare.py
+      - data/raw
+      - data/reference/download_manifest.json
+    outs:
+      - data/processed/opcvm_weekly.parquet
+      - data/reference/publication_inventory.json
+    metrics:
+      - data/reference/data_quality_report.json:
+          cache: false
+  train:
+    cmd: py -3.12 -m fundflow.ml.run --root .
+    deps:
+      - fundflow/data/features.py
+      - fundflow/ml/run.py
+      - fundflow/ml/train.py
+      - data/processed/opcvm_weekly.parquet
+      - params.yaml
+    params:
+      - data.horizon_days
+      - split
+      - model
+    outs:
+      - data/splits
+      - data/interim/features.parquet
+      - models/experiments
+  automl:
+    cmd: py -3.12 -m fundflow.ml.automl --root . --budgets 5 15 30
+    deps:
+      - fundflow/ml/automl.py
+      - fundflow/data/features.py
+      - fundflow/ml/train.py
+      - data/processed/opcvm_weekly.parquet
+      - params.yaml
+    outs:
+      - models/automl
+      - reports/flaml_leaderboard.json
+  quality_gate:
+    cmd: py -3.12 -m fundflow.ml.quality_gate --root .
+    deps:
+      - fundflow/ml/quality_gate.py
+      - models/experiments/validation_metrics.json
+      - reports/flaml_leaderboard.json
+      - models/automl
+      - params.yaml
+    outs:
+      - reports/quality_gate.json:
+          cache: false
+  evaluate:
+    cmd: py -3.12 -m fundflow.ml.evaluate_test --root .
+    deps:
+      - fundflow/ml/evaluate_test.py
+      - fundflow/ml/quality_gate.py
+      - fundflow/ml/automl.py
+      - reports/quality_gate.json
+      - data/splits/test.parquet
+      - models/experiments
+      - models/automl
+    outs:
+      - reports/test_metrics.json:
+          cache: false

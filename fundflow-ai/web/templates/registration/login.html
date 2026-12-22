@@ -1,0 +1,16 @@
+{% load static %}<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connexion · FundFlow AI</title><link rel="stylesheet" href="{% static 'preview/preview.css' %}"></head>
+<body class="entry"><main class="entry-inner">
+<a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> FundFlow <em>AI</em></a>
+<section class="panel login-panel">
+  <p class="overline"><i></i> Espace de travail</p><h1>Connexion</h1><p class="caution">Accède au marché OPCVM et à tes tests de prédiction.</p>
+  <form method="post" class="lab-form">
+    {% csrf_token %}
+    {% if form.errors %}<p class="form-error" role="alert">Vérifie ton nom d’utilisateur et ton mot de passe.</p>{% endif %}
+    <label for="{{ form.username.id_for_label }}">Nom d’utilisateur {{ form.username }}</label>
+    <label for="{{ form.password.id_for_label }}">Mot de passe {{ form.password }}</label>
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button action" type="submit">Se connecter →</button>
+  </form>
+</section>
+</main></body></html>

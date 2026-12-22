@@ -1,0 +1,127 @@
+{
+  "observation_date": "2026-11-20",
+  "category": "Actions",
+  "model": "flaml_budget_15s",
+  "prediction_ratio_pct": 0.2619122266769409,
+  "baseline": 0.3640705332159996,
+  "contributions": [
+    {
+      "feature": "performance_annual_pct",
+      "contribution": -0.12883558496832848
+    },
+    {
+      "feature": "asset_annual_pct",
+      "contribution": 0.12814749106764792
+    },
+    {
+      "feature": "week_of_year",
+      "contribution": -0.0618272580206394
+    },
+    {
+      "feature": "net_flow_ratio_lag_3",
+      "contribution": -0.0396429546177387
+    },
+    {
+      "feature": "fund_count",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_assets_mad",
+      "contribution": 0.0
+    },
+    {
+      "feature": "market_share_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "asset_weekly_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "asset_monthly_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "performance_index",
+      "contribution": 0.0
+    },
+    {
+      "feature": "performance_weekly_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "performance_monthly_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "source_year",
+      "contribution": 0.0
+    },
+    {
+      "feature": "gross_flow_mad",
+      "contribution": 0.0
+    },
+    {
+      "feature": "subscription_ratio_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "redemption_ratio_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_ratio_pct",
+      "contribution": 0.0
+    },
+    {
+      "feature": "assets_per_fund_mad",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_ratio_lag_1",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_ratio_lag_2",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_ratio_lag_4",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_mean_4",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_std_4",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_mean_12",
+      "contribution": 0.0
+    },
+    {
+      "feature": "net_flow_std_12",
+      "contribution": 0.0
+    },
+    {
+      "feature": "outflow_frequency_12",
+      "contribution": 0.0
+    },
+    {
+      "feature": "history_rows",
+      "contribution": 0.0
+    },
+    {
+      "feature": "month",
+      "contribution": 0.0
+    },
+    {
+      "feature": "missing_source_count",
+      "contribution": 0.0
+    }
+  ],
+  "text": "Contributions locales calculées en gardant la catégorie fixe; association au score, pas causalité.",
+  "background_rows": 40
+}

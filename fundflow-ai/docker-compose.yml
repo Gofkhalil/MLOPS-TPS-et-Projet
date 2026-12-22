@@ -1,0 +1,68 @@
+services:
+  api:
+    build: .
+    environment:
+      FUNDFLOW_ROOT: /app
+      FUNDFLOW_DATA: /app/data/processed/opcvm_weekly.parquet
+      FUNDFLOW_API_KEY: ${FUNDFLOW_API_KEY:?Set FUNDFLOW_API_KEY in .env}
+    ports: ["8000:8000"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 20s
+      timeout: 4s
+      retries: 5
+      start_period: 15s
+    networks: [internal]
+  web:
+    build: .
+    command: ["sh", "-c", "python web/manage.py migrate --noinput && python web/manage.py runserver --insecure 0.0.0.0:8001"]
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      FUNDFLOW_API_URL: http://api:8000
+      FUNDFLOW_LAB_API_URL: ${FUNDFLOW_LAB_API_URL:-http://api:8000}
+      FUNDFLOW_API_KEY: ${FUNDFLOW_API_KEY:?Set FUNDFLOW_API_KEY in .env}
+      MLFLOW_URL: http://host.docker.internal:5001
+      PREFECT_URL: http://host.docker.internal:4200
+      DATABASE_URL: postgres
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: fundflow
+      POSTGRES_USER: fundflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports: ["8001:8001"]
+    volumes:
+      - "./web:/app/web"
+      - "./orange:/app/orange:ro"
+      - "./reports:/app/reports:ro"
+      - "./dvc.lock:/app/dvc.lock:ro"
+    depends_on:
+      api: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+    networks: [internal]
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fundflow
+      POSTGRES_USER: fundflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fundflow -d fundflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+    networks: [internal]
+  mlflow:
+    build: {context: ., dockerfile: Dockerfile.mlflow}
+    profiles: ["containerized"]
+    ports: ["${MLFLOW_PORT:-5000}:5000"]
+    volumes: ["mlflow_data:/mlflow"]
+    restart: unless-stopped
+    networks: [internal]
+networks:
+  internal: {}
+volumes:
+  postgres_data: {}
+  mlflow_data: {}

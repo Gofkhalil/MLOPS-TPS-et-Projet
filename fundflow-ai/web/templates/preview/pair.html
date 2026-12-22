@@ -1,0 +1,10 @@
+{% extends "preview/base.html" %}
+{% block title %}Connecter l’application mobile{% endblock %}
+{% block crumb %}Mobile{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Connecter l’application mobile</h1><p>Saisis les six chiffres dans l’onglet Tester du téléphone.</p></div></div>
+<section class="panel">
+{% if code %}<p><code style="display:block;color:var(--aqua);font-size:2rem;letter-spacing:.2em;margin:.5em 0">{{ code }}</code></p><p class="caution">Valable 5 minutes et utilisable une seule fois. La session mobile dure ensuite 30 minutes.</p>{% endif %}
+<form method="post">{% csrf_token %}<button class="button action" type="submit">Générer un code temporaire</button></form>
+</section>
+{% endblock %}

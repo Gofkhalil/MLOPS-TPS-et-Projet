@@ -1,0 +1,52 @@
+{
+  "observation_date": "2026-11-20",
+  "category": "Actions",
+  "model": "flaml_budget_15s",
+  "local_surrogate_r2": 0.0671234106876103,
+  "contributions": [
+    {
+      "rule": "-0.29 < net_flow_mean_12 <= 0.06",
+      "contribution": -0.508216193049805
+    },
+    {
+      "rule": "net_flow_std_12 <= 0.75",
+      "contribution": 0.4830249714548474
+    },
+    {
+      "rule": "asset_annual_pct <= -3.10",
+      "contribution": 0.3683205261697753
+    },
+    {
+      "rule": "fund_count > 104.00",
+      "contribution": -0.3653217843010878
+    },
+    {
+      "rule": "performance_index > 482.40",
+      "contribution": 0.32157275269191476
+    },
+    {
+      "rule": "asset_monthly_pct > 2.70",
+      "contribution": -0.3207857832371663
+    },
+    {
+      "rule": "0.04 < net_flow_ratio_lag_2 <= 1.23",
+      "contribution": 0.28542153539154363
+    },
+    {
+      "rule": "redemption_ratio_pct <= 0.25",
+      "contribution": -0.25659379360974843
+    },
+    {
+      "rule": "0.05 < net_flow_ratio_pct <= 1.26",
+      "contribution": -0.24985307979528643
+    },
+    {
+      "rule": "-0.62 < net_flow_ratio_lag_3 <= 0.05",
+      "contribution": 0.22549393995441536
+    }
+  ],
+  "stability_seeds": [
+    42
+  ],
+  "text": "Approximation locale LIME sur variables numériques; à interpréter avec sa fidélité et sa stabilité limitée."
+}

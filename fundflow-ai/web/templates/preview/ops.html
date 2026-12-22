@@ -1,0 +1,28 @@
+{% extends "preview/base.html" %}
+{% block title %}Supervision MLOps{% endblock %}
+{% block crumb %}Supervision MLOps{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="overline"><i></i> Console administrateur</div><h1>Supervision MLOps</h1><p>État des services, qualité des modèles et dérive mesurée.</p></div><span class="date-chip">Test 2026 · {{ test_metrics.results.regression.n|default:"N/D" }} obs.</span></div>
+<div class="metrics ops-metrics">
+  <article class="metric"><span>Quality gate</span><strong class="mint">{% if gate %}{% if gate.passed %}Validé{% else %}Refusé{% endif %}{% else %}N/D{% endif %}</strong></article>
+  <article class="metric"><span>MAE · Régression</span><strong>{{ test_metrics.results.regression.mae|floatformat:2|default:"N/D" }} <small>pts</small></strong></article>
+  <article class="metric"><span>F1 · Direction</span><strong class="lavender">{{ test_metrics.results.classification.f1|floatformat:3|default:"N/D" }}</strong></article>
+  <article class="metric"><span>F1 · Risque</span><strong class="negative">{{ test_metrics.results.exceptional_outflow.f1|floatformat:3|default:"N/D" }}</strong></article>
+  <article class="metric"><span>Services joignables</span><strong>{{ healthy }}<small> / {{ services|length }}</small></strong></article>
+</div>
+<div class="market-grid ops-grid">
+  <section class="panel"><div class="panel-head"><div><h2>Dérive des variables</h2><p>PSI · train comparé aux 365 derniers jours disponibles</p></div>{% if threshold != None %}<span class="tag attention">Seuil {{ threshold|floatformat:2 }}</span>{% endif %}</div>
+    <div class="drift-bars">
+      {% for row in drift %}<div class="drift-row" data-psi="{{ row.psi|floatformat:'6u' }}"><code>{{ row.feature }}</code><div class="track"><i></i></div><b>{{ row.psi|floatformat:2 }}</b></div>
+      {% empty %}<p>Rapport de dérive indisponible.</p>{% endfor %}
+    </div><p class="caution">Le PSI signale un changement de distribution à examiner.</p>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h2>Statut des services</h2><p>Vérification HTTP à l’ouverture</p></div></div>
+    {% for service in services %}<div class="service"><i class="{% if service.up %}good-dot{% else %}bad-dot{% endif %}"></i><div><a href="{{ service.url }}">{{ service.name }} ↗</a><p>{{ service.role }}</p></div><span class="tag {% if service.up %}ok{% else %}attention{% endif %}">{{ service.state }}</span></div>{% endfor %}
+  </section>
+</div>
+<section class="panel registry"><div class="panel-head"><div><h2>Modèles sélectionnés</h2><p>Règles du quality gate · candidature à la revue</p></div><span class="tag">DVC {% if dvc_lock_present %}présent{% else %}indisponible{% endif %}</span></div>
+<div class="registry-grid"><div><span>Régression</span><code>{{ gate.selected_models.regression|default:"N/D" }}</code></div><div><span>Direction</span><code>{{ gate.selected_models.classification|default:"N/D" }}</code></div><div><span>Risque</span><code>{{ gate.selected_models.risk|default:"N/D" }}</code></div></div></section>
+<section class="panel registry"><div class="panel-head"><div><h2>Orange et administration</h2><p>Workflows natifs utilisant les publications AMMC</p></div><a class="button ghost" href="/admin/">Comptes et accès</a></div>
+<div class="evidence-links">{% for file in orange_files %}<a class="tag" href="{% url 'orange_download' file.name %}">{{ file.stem }} ↓</a>{% endfor %}</div></section>
+{% endblock %}

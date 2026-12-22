@@ -1,0 +1,27 @@
+data:
+  start_year: 2016
+  end_year: 2026
+  horizon_days: 7
+  categories:
+    - Actions
+    - Diversifiés
+    - Monétaire
+    - Obligations court terme
+    - Obligations moyen et long terme
+    - Contractuel
+split:
+  train_end: "2023-12-31"
+  validation_start: "2024-01-01"
+  validation_end: "2025-12-31"
+  test_start: "2026-01-01"
+  test_end: null
+model:
+  random_state: 42
+  risk_quantile: 0.10
+  max_train_age_days: 3650
+quality:
+  min_rows: 1
+  require_positive_assets: true
+publication_watch:
+  validation_publications: 8
+  min_validation_publications: 4

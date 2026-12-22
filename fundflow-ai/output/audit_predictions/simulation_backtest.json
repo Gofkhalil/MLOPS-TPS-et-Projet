@@ -1,0 +1,267 @@
+{
+  "whatif": {
+    "request_id": "64ce2178-eda4-490f-9ac5-6a185b20ac3c",
+    "observation_date": "2026-11-20",
+    "target_date": "2026-11-27",
+    "category": "Monétaire",
+    "predicted_net_flow_ratio_pct": -1.0681638717651367,
+    "predicted_net_flow_mad": -1600683220.96539,
+    "direction": "sortie",
+    "outflow_score_uncalibrated": 0.6298632254261456,
+    "exceptional_outflow_score_uncalibrated": 0.4153206349206349,
+    "decision": "sortie nette attendue",
+    "model_version": "3563a3c374bb49a4",
+    "model_run_id": null,
+    "source_sha256": "dab6c7d8129b84e3b48ddd613fbdffb7110f8dff5984d4e9a644c2d0e9969907",
+    "created_at": "2026-12-08T17:36:35.096798+00:00",
+    "latency_ms": 86.786,
+    "notice": "Indicateur expérimental agrégé; score non calibré, aucune recommandation d'investissement.",
+    "hypothetical": true,
+    "overrides": {
+      "redemptions_mad": 24509096953.0
+    },
+    "outside_train_range": [],
+    "derived": {
+      "net_flow_mad": -14160035183.6,
+      "net_flow_ratio_pct": -9.449238804991367,
+      "gross_flow_mad": 34858158722.4,
+      "assets_per_fund_mad": 2052790586.7336848
+    },
+    "baseline": {
+      "request_id": "e2c18fe7-ec6f-44dc-be07-a516a88b9d5f",
+      "observation_date": "2026-11-20",
+      "target_date": "2026-11-27",
+      "category": "Monétaire",
+      "predicted_net_flow_ratio_pct": 0.26497042179107666,
+      "predicted_net_flow_mad": 397068014.9593707,
+      "direction": "sortie",
+      "outflow_score_uncalibrated": 0.6688834774048621,
+      "exceptional_outflow_score_uncalibrated": 0.39639841269841275,
+      "decision": "sortie nette attendue",
+      "model_version": "3563a3c374bb49a4",
+      "model_run_id": null,
+      "source_sha256": "dab6c7d8129b84e3b48ddd613fbdffb7110f8dff5984d4e9a644c2d0e9969907",
+      "created_at": "2026-12-08T17:36:35.200917+00:00",
+      "latency_ms": 103.637,
+      "notice": "Indicateur expérimental agrégé; score non calibré, aucune recommandation d'investissement."
+    }
+  },
+  "backtest": {
+    "category": "Actions",
+    "model": "regression",
+    "version": "3563a3c374bb49a4",
+    "unit": "Ratio de flux net (%)",
+    "metrics": {
+      "MAE": 0.4683846121311283,
+      "RMSE": 0.6775348893567973,
+      "R²": -1.8412231240010373
+    },
+    "n": 34,
+    "rows": [
+      {
+        "date": "2026-01-02",
+        "target": "2026-01-09",
+        "observed": 1.043236093027801,
+        "predicted": 3.8770346641540527
+      },
+      {
+        "date": "2026-01-09",
+        "target": "2026-01-16",
+        "observed": 0.2536636158728736,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-01-16",
+        "target": "2026-01-23",
+        "observed": -0.15923828401471457,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-01-23",
+        "target": "2026-01-30",
+        "observed": -0.1680829453613091,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-01-30",
+        "target": "2026-02-06",
+        "observed": -0.1416815468837456,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-02-06",
+        "target": "2026-02-13",
+        "observed": -0.005123566185194944,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-02-13",
+        "target": "2026-02-20",
+        "observed": 0.6855903416092682,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-02-20",
+        "target": "2026-02-27",
+        "observed": -0.20659139650624989,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-02-27",
+        "target": "2026-03-06",
+        "observed": -0.24176719513819891,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-03-06",
+        "target": "2026-03-13",
+        "observed": -0.9026040720603072,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-03-27",
+        "target": "2026-04-03",
+        "observed": -0.11631757587849853,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-04-03",
+        "target": "2026-04-10",
+        "observed": 0.8565120605345661,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-04-10",
+        "target": "2026-04-17",
+        "observed": 0.34845453453334846,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-04-17",
+        "target": "2026-04-24",
+        "observed": 0.21374441828516857,
+        "predicted": -0.04194632172584534
+      },
+      {
+        "date": "2026-06-05",
+        "target": "2026-06-12",
+        "observed": -0.2995493833499504,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-06-12",
+        "target": "2026-06-19",
+        "observed": 0.08397915407517959,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-06-19",
+        "target": "2026-06-26",
+        "observed": -0.03823147467043308,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-06-26",
+        "target": "2026-07-03",
+        "observed": -0.1404284332156239,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-07-03",
+        "target": "2026-07-10",
+        "observed": 0.117612232520421,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-07-10",
+        "target": "2026-07-17",
+        "observed": 0.2665881605729333,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-07-17",
+        "target": "2026-07-24",
+        "observed": -0.25814932013251507,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-07-24",
+        "target": "2026-07-31",
+        "observed": 0.1731776419579715,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-07-31",
+        "target": "2026-08-07",
+        "observed": 0.09179473150722912,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-08-17",
+        "target": "2026-08-24",
+        "observed": 0.021259741374530617,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-08-28",
+        "target": "2026-09-04",
+        "observed": -0.003584053387681484,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-09-04",
+        "target": "2026-09-11",
+        "observed": 0.4742035502584461,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-09-11",
+        "target": "2026-09-18",
+        "observed": -0.6117220157553552,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-09-18",
+        "target": "2026-09-25",
+        "observed": -0.5055547268419044,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-09-25",
+        "target": "2026-10-02",
+        "observed": -0.043812148112403825,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-10-02",
+        "target": "2026-10-09",
+        "observed": -0.6267726623130452,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-10-09",
+        "target": "2026-10-16",
+        "observed": -0.43867773559716183,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-10-16",
+        "target": "2026-10-23",
+        "observed": -0.037863824619865434,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-10-23",
+        "target": "2026-10-30",
+        "observed": -0.431906384702137,
+        "predicted": 0.2619122266769409
+      },
+      {
+        "date": "2026-11-13",
+        "target": "2026-11-20",
+        "observed": 0.19400176049825504,
+        "predicted": 0.2619122266769409
+      }
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: py -3.12 -m fundflow.data.prepare --root .
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 2ea9c4a8918e5158b64e4557f36f1055.dir
+      size: 35164199
+      nfiles: 560
+    - path: data/reference/download_manifest.json
+      hash: md5
+      md5: 165e2bf8b7ce471bf3e1eb289b82cadb
+      size: 662930
+    - path: fundflow/data/parser.py
+      hash: md5
+      md5: a5bd6c363017f937c9137341f9b8f1c4
+      size: 7344
+    - path: fundflow/data/prepare.py
+      hash: md5
+      md5: 5cd8561cb92feb8a8d31744d8069331b
+      size: 3785
+    outs:
+    - path: data/processed/opcvm_weekly.parquet
+      hash: md5
+      md5: a91f4de9ec613b2a22ce012efe6b5b19
+      size: 438068
+    - path: data/reference/data_quality_report.json
+      hash: md5
+      md5: a66fc586b3490623d564851ec6631bfc
+      size: 1581
+    - path: data/reference/publication_inventory.json
+      hash: md5
+      md5: 453f083b40055a6d2f4a3177b5a6aa57
+      size: 362182
+  train:
+    cmd: py -3.12 -m fundflow.ml.run --root .
+    deps:
+    - path: data/processed/opcvm_weekly.parquet
+      hash: md5
+      md5: a91f4de9ec613b2a22ce012efe6b5b19
+      size: 438068
+    - path: fundflow/data/features.py
+      hash: md5
+      md5: 5e85738469de9b4e8a04df42f694eaf9
+      size: 3539
+    - path: fundflow/ml/run.py
+      hash: md5
+      md5: 9200c579f00923088d6bc57374e7debe
+      size: 1876
+    - path: fundflow/ml/train.py
+      hash: md5
+      md5: 119a839cd70f5da9225ae3d9485a52b3
+      size: 8140
+    - path: params.yaml
+      hash: md5
+      md5: 509b812f885f0364d215ab779e4715de
+      size: 481
+    params:
+      params.yaml:
+        data.horizon_days: 7
+        model:
+          random_state: 42
+          risk_quantile: 0.1
+          max_train_age_days: 3650
+        split:
+          train_end: '2023-12-31'
+          validation_start: '2024-01-01'
+          validation_end: '2025-12-31'
+          test_start: '2026-01-01'
+          test_end:
+    outs:
+    - path: data/interim/features.parquet
+      hash: md5
+      md5: 6c8d4911e23ba34fdb46cb3453ac8a74
+      size: 960676
+    - path: data/splits
+      hash: md5
+      md5: b53956b869811ef9fc6c46f57e31c365.dir
+      size: 3458296
+      nfiles: 6
+    - path: models/experiments
+      hash: md5
+      md5: 9610d96218686c02b50b9d550b681485.dir
+      size: 41850434
+      nfiles: 7
+  evaluate:
+    cmd: py -3.12 -m fundflow.ml.evaluate_test --root .
+    deps:
+    - path: data/splits/test.parquet
+      hash: md5
+      md5: ebcef39b33ded18ce2f8ab33633e5396
+      size: 85817
+    - path: fundflow/ml/automl.py
+      hash: md5
+      md5: afa7344169ee5b8824788e30b7339d3f
+      size: 4936
+    - path: fundflow/ml/evaluate_test.py
+      hash: md5
+      md5: 95aa739c8aacf76f43040cbe9063d568
+      size: 3291
+    - path: fundflow/ml/quality_gate.py
+      hash: md5
+      md5: 3c02d7e0c6777f52368cb66044c552ab
+      size: 3251
+    - path: models/automl
+      hash: md5
+      md5: 52873995313be34468d830a92afb286c.dir
+      size: 364474
+      nfiles: 3
+    - path: models/experiments
+      hash: md5
+      md5: 9610d96218686c02b50b9d550b681485.dir
+      size: 41850434
+      nfiles: 7
+    - path: reports/quality_gate.json
+      hash: md5
+      md5: 917afd9570dacc799af77bb4fad1aa5b
+      size: 707
+    outs:
+    - path: reports/test_metrics.json
+      hash: md5
+      md5: 7e5e2bbfe5cb11f78bec3c13f4d936e8
+      size: 1152
+  collect:
+    cmd: py -3.12 -m fundflow.data.collector --root .
+    deps:
+    - path: fundflow/data/collector.py
+      hash: md5
+      md5: 2a0c1e989c93562d59d2c9656db6e341
+      size: 7023
+    params:
+      params.yaml:
+        data.end_year: 2026
+        data.start_year: 2016
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 2ea9c4a8918e5158b64e4557f36f1055.dir
+      size: 35164199
+      nfiles: 560
+    - path: data/reference/download_manifest.json
+      hash: md5
+      md5: 165e2bf8b7ce471bf3e1eb289b82cadb
+      size: 662930
+  quality_gate:
+    cmd: py -3.12 -m fundflow.ml.quality_gate --root .
+    deps:
+    - path: fundflow/ml/quality_gate.py
+      hash: md5
+      md5: 3c02d7e0c6777f52368cb66044c552ab
+      size: 3251
+    - path: models/automl
+      hash: md5
+      md5: 52873995313be34468d830a92afb286c.dir
+      size: 364474
+      nfiles: 3
+    - path: models/experiments/validation_metrics.json
+      hash: md5
+      md5: 8a6b4d89b4f785a04731361a257c11d4
+      size: 3963
+    - path: params.yaml
+      hash: md5
+      md5: 509b812f885f0364d215ab779e4715de
+      size: 481
+    - path: reports/flaml_leaderboard.json
+      hash: md5
+      md5: 0b3455f38ec55bfa12ab8da78811fe8d
+      size: 1955
+    outs:
+    - path: reports/quality_gate.json
+      hash: md5
+      md5: 917afd9570dacc799af77bb4fad1aa5b
+      size: 707
+  automl:
+    cmd: py -3.12 -m fundflow.ml.automl --root . --budgets 5 15 30
+    deps:
+    - path: data/processed/opcvm_weekly.parquet
+      hash: md5
+      md5: a91f4de9ec613b2a22ce012efe6b5b19
+      size: 438068
+    - path: fundflow/data/features.py
+      hash: md5
+      md5: 5e85738469de9b4e8a04df42f694eaf9
+      size: 3539
+    - path: fundflow/ml/automl.py
+      hash: md5
+      md5: afa7344169ee5b8824788e30b7339d3f
+      size: 4936
+    - path: fundflow/ml/train.py
+      hash: md5
+      md5: 119a839cd70f5da9225ae3d9485a52b3
+      size: 8140
+    - path: params.yaml
+      hash: md5
+      md5: 509b812f885f0364d215ab779e4715de
+      size: 481
+    outs:
+    - path: models/automl
+      hash: md5
+      md5: 52873995313be34468d830a92afb286c.dir
+      size: 364474
+      nfiles: 3
+    - path: reports/flaml_leaderboard.json
+      hash: md5
+      md5: 0b3455f38ec55bfa12ab8da78811fe8d
+      size: 1955

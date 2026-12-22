@@ -1,0 +1,25 @@
+# Glossaire
+
+- **MLOps** : pratiques qui rendent l'entraînement, la livraison et la surveillance des modèles rejouables.
+- **Machine Learning** : apprentissage de relations à partir d'observations historiques.
+- **Régression / classification** : prédire respectivement une valeur continue / une catégorie.
+- **AutoML / Low-Code** : recherche automatisée / exploration par blocs visuels.
+- **Feature engineering** : calcul de variables d'entrée disponibles au moment de la prédiction.
+- **Hyperparamètre** : réglage d'un algorithme fixé avant ou pendant l'entraînement.
+- **Métrique** : mesure de qualité définie sur un split donné.
+- **Overfitting** : ajustement excessif au train.
+- **Data leakage** : information future ou issue du test qui contamine l'apprentissage.
+- **Data drift / concept drift / model drift** : changement respectif des entrées / de la relation entrées-cible / des résultats du modèle servi.
+- **Git / DVC** : versions du code / des données et sorties volumineuses.
+- **MLflow Tracking / Run / Artifact** : journal des paramètres et métriques / une exécution / fichier attaché à l'exécution.
+- **Model Registry / alias / rollback** : catalogue versionné / nom stable / retour à une version précédente.
+- **Prefect Flow / Task / Worker / Deployment** : graphe d'orchestration / unité / processus d'exécution / flow publié et planifiable.
+- **SHAP / LIME** : familles d'explication locale des sorties du modèle; contributions non causales.
+- **PDP / ICE / contrefactuel** : effet moyen / cas individuel / scénario hypothétique.
+- **Fairlearn** : outils de comparaison de métriques selon des groupes.
+- **MAE / RMSE / R²** : erreur absolue moyenne / erreur quadratique moyenne racine / score relatif à une constante.
+- **Precision / Recall / F1 / ROC-AUC** : qualité des alertes / couverture des positifs / équilibre précision-rappel / classement sur les seuils.
+- **API REST / JWT / RBAC / HTTPS / CORS** : interface HTTP / jeton signé / permissions par rôle / HTTP chiffré / contrôle d'appels navigateur.
+- **Docker / image / conteneur** : outil de packaging / modèle de fichiers / processus isolé.
+- **Kubernetes / Pod / Deployment / Service** : orchestration / unité / état souhaité / adresse stable des pods.
+- **RollingUpdate / scalabilité / auto-réparation** : remplacement progressif / variation de capacité / recréation d'un pod défaillant.

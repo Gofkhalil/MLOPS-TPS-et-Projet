@@ -1,0 +1,42 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}FundFlow AI{% endblock %} · Aperçu</title>
+  <link rel="stylesheet" href="{% static 'preview/preview.css' %}">
+  <script src="{% static 'preview/preview.js' %}" defer></script>
+</head>
+<body class="screen-{{ screen }}">
+<aside class="rail">
+  <a class="brand" href="{% url 'dashboard' %}"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> FundFlow <em>AI</em></a>
+  <nav aria-label="Aperçus FundFlow">
+    <p>Analyse</p>
+    <a {% if screen == 'market' %}aria-current="page"{% endif %} href="{% url 'dashboard' %}"><span aria-hidden="true">▥</span> Marché OPCVM</a>
+    <a {% if screen == 'lab' %}aria-current="page"{% endif %} href="{% url 'lab' %}"><span aria-hidden="true">◇</span> Prediction Lab</a>
+    <a {% if screen == 'history' %}aria-current="page"{% endif %} href="{% url 'lab_history' %}"><span aria-hidden="true">◷</span> Historique des tests</a>
+    <a href="{% url 'lab_pair' %}"><span aria-hidden="true">▯</span> Connecter le mobile</a>
+    {% if request.user.is_staff %}
+      <p>Opérations</p>
+      <a {% if screen == 'ops' %}aria-current="page"{% endif %} href="{% url 'mlops_center' %}"><span aria-hidden="true">⊞</span> Supervision MLOps</a>
+    {% endif %}
+  </nav>
+  <a class="rail-foot" href="{% url 'legacy_dashboard' %}">← Tableau historique</a>
+</aside>
+<main class="workspace">
+  <header class="topbar">
+    <a class="mobile-brand brand" href="{% url 'preview_market' %}"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> FundFlow <em>AI</em></a>
+    <span class="crumb">FundFlow AI <b>/</b> {% block crumb %}Marché{% endblock %}</span>
+    <div class="top-actions"><span class="role"><i aria-hidden="true">{% if request.user.is_staff %}A{% else %}M{% endif %}</i>{% if request.user.is_staff %}Admin{% else %}Analyste{% endif %}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="tag" type="submit">Déconnexion</button></form></div>
+  </header>
+  <div class="canvas">{% block content %}{% endblock %}</div>
+</main>
+<nav class="bottom-nav" aria-label="Navigation mobile">
+  <a href="{% url 'preview_mobile' %}" {% if screen == 'mobile' %}aria-current="page"{% endif %}><b aria-hidden="true">⌂</b>Accueil</a>
+  <a href="{% url 'preview_market' %}" {% if screen == 'market' %}aria-current="page"{% endif %}><b aria-hidden="true">▥</b>Marché</a>
+  <a href="{% url 'lab' %}" {% if screen == 'lab' %}aria-current="page"{% endif %}><b aria-hidden="true">◇</b>Tester</a>
+  <a href="{% url 'lab_history' %}" {% if screen == 'history' %}aria-current="page"{% endif %}><b aria-hidden="true">◷</b>Historique</a>
+  {% if request.user.is_staff %}<a href="{% url 'mlops_center' %}" {% if screen == 'ops' %}aria-current="page"{% endif %}><b aria-hidden="true">⊞</b>MLOps</a>{% endif %}
+</nav>
+</body>
+</html>
